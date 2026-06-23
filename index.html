@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volcano Task Tracker - ระบบจัดการงานวิกฤต</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="control-panel">
+        <header class="main-header">
+            <div class="brand">
+                <span class="v-badge">🚨 LIVE</span>
+                <h1>VOLCANO COMMAND CENTER</h1>
+            </div>
+            <button id="theme-toggle" class="reactor-btn">🔋 เปลี่ยนโหมดพลังงาน</button>
+        </header>
+
+        <section class="volcano-dashboard">
+            <div class="section-title">
+                <h2>📊 ดัชนีความร้อนสะสม (Dashboard)</h2>
+            </div>
+            <div class="matrix-grid">
+                <div class="matrix-card total">
+                    <span class="label">ภารกิจทั้งหมด</span>
+                    <span class="value" id="stat-total">0</span>
+                </div>
+                <div class="matrix-card critical">
+                    <span class="label">🔥 ลาวาวิกฤต (≤ 3 วัน)</span>
+                    <span class="value" id="stat-urgent">0</span>
+                </div>
+                <div class="matrix-card active">
+                    <span class="label">⏳ กำลังดำเนินการ</span>
+                    <span class="value" id="stat-pending">0</span>
+                </div>
+                <div class="matrix-card stable">
+                    <span class="label">✅ ดับความร้อนแล้ว</span>
+                    <span class="value" id="stat-completed">0</span>
+                </div>
+            </div>
+            <div id="subject-stats" class="sub-analysis"></div>
+        </section>
+
+        <div class="workspace-layout">
+            
+            <section class="input-chamber">
+                <div class="section-title">
+                    <h2 id="form-title">➕ ป้อนรหัสงานใหม่</h2>
+                </div>
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+                    
+                    <div class="field-box">
+                        <label for="task-title">ชื่องาน / แผนปฏิบัติการ</label>
+                        <input type="text" id="task-title" required placeholder="ระบุชื่องานที่ได้รับมอบหมาย...">
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-box">
+                            <label for="task-subject">กลุ่มรายวิชา</label>
+                            <input type="text" id="task-subject" required placeholder="เช่น ฟิสิกส์, ประวัติศาสตร์">
+                        </div>
+                        <div class="field-box">
+                            <label for="task-date">เดดไลน์ปะทุ</label>
+                            <input type="date" id="task-date" required>
+                        </div>
+                        <div class="field-box">
+                            <label for="task-priority">ระดับความรุนแรง</label>
+                            <select id="task-priority">
+                                <option value="low">🟡 ต่ำ (แมกมาอุ่น)</option>
+                                <option value="medium" selected>🟠 ปานกลาง (ลาวาไหล)</option>
+                                <option value="high">🔴 สูง (ระเบิดรุนแรง)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="action-dock">
+                        <button type="submit" id="submit-btn" class="core-btn launch">บันทึกพิกัดงาน</button>
+                        <button type="button" id="cancel-btn" class="core-btn abort hidden">ยกเลิกสิทธิ์</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="filter-chamber">
+                <div class="section-title">
+                    <h2>🔍 ฟิลเตอร์เรดาร์ค้นหา</h2>
+                </div>
+                <div class="radar-controls">
+                    <input type="text" id="search-input" placeholder="พิมพ์คีย์เวิร์ดชื่องาน...">
+                    
+                    <select id="filter-subject">
+                        <option value="all">ทุกกลุ่มรายวิชา</option>
+                    </select>
+
+                    <select id="filter-status">
+                        <option value="all">ทุกสถานะความร้อน</option>
+                        <option value="todo">ยังไม่เริ่ม</option>
+                        <option value="doing">กำลังกู้ภัย</option>
+                        <option value="done">เสร็จสิ้นแล้ว</option>
+                    </select>
+
+                    <select id="filter-priority">
+                        <option value="all">ทุกระดับภัยพิบัติ</option>
+                        <option value="low">ระดับต่ำ</option>
+                        <option value="medium">ระดับกลาง</option>
+                        <option value="high">ระดับสูง</option>
+                    </select>
+                </div>
+                <button id="clear-completed-btn" class="core-btn purge">🧹 ล้างประวัติงานที่เสร็จสิ้นทั้งหมด</button>
+            </section>
+
+        </div>
+
+        <main class="feed-station">
+            <div class="section-title">
+                <h2>📋 รายการคิวงานปัจจุบัน (เรียงตามลำดับความเร่งด่วนทางเวลา)</h2>
+            </div>
+            <div id="
